@@ -1,0 +1,27 @@
+# Traffic Detection and Congestion Monitoring Configuration
+
+# Path to input video file
+video_path: "videos/sample_traffic.mp4"
+
+# Detection line coordinates [x1, y1, x2, y2]
+# Vehicles crossing this line will be counted
+line_position: [100, 400, 800, 400]
+
+# YOLOv8 model to use
+# Options: yolov8n.pt (nano, fastest), yolov8s.pt (small), yolov8m.pt (medium), yolov8l.pt (large), yolov8x.pt (xlarge, most accurate)
+model: "yolov8n.pt"
+
+# Minimum confidence threshold for detections (0.0 - 1.0)
+confidence: 0.3
+
+# Vehicle classes to detect (YOLO class IDs)
+# 2 = car, 3 = motorcycle, 5 = bus, 7 = truck
+vehicle_classes: [2, 3, 5, 7]
+
+# Time window in seconds for congestion calculation
+# Vehicles counted within this window determine congestion level
+time_window: 60
+
+# Video FPS (if not specified, will be read from video file)
+# fps: 30
+
